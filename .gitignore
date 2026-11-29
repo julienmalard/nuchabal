@@ -166,7 +166,3 @@ fabric.properties
 
 .DS_Store
 
-# JS
-js/dist
-node_modules
-js/ruxeel/retamabäl

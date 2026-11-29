@@ -1,88 +1,27 @@
-import type { Constellation } from "@constl/ipa";
-import { EventEmitter } from "events";
+import { TypedEmitter } from "tiny-typed-emitter";
 import merge from "deepmerge";
 
 import type {
   RubanikilEtamabälChabäl,
   RubanikilKetamabälTaqChabäl,
   RubanikilKetamabälTaqTzibanem,
-} from "@/rubanikil.js";
-import type {
-  KelChumilChabäl,
-  KelChumilTzibanem,
-  RucholajEtamabälChabäl,
-  RucholajEtamabälTzibanem,
-} from "@/kel.js";
-import { tachojmisajKel } from "@/kel.js";
-import {
-  runukRucheelRubiChabäl,
-  runukRucheelRunukChabäl,
-  runukRucheelRajilanïkChabäl,
-  runukRucheelRutzibanemChabäl,
-  runukRucheelRunukGlChabäl,
-  runukRucheelRunukI1Chabäl,
-  runukRucheelRunukI2Chabäl,
-  runukRucheelRunukI3Chabäl,
-  runukRucheelRubiTzib,
-  runukRucheelRunukTzib,
-  runukRucheelRajilanïkTzib,
-  runukRucheelRucholanemTzib,
-  runukRucheelRutzibTzib,
-} from "@/jantape.js";
+} from "./rubanikil.ts";
 
-import _retamabälChabäl from "@/retamabäl/ch'ab'äl.json" with { type: "json" };
-import _retamabälTzibanem from "@/retamabäl/tzib'.json" with { type: "json" };
-import type { types } from "@constl/ipa";
-import type { பிணையம்_பரிந்துரை } from "@lassi-js/kili";
+import type { Suivi } from "@constl/interface"
+import _retamabälChabäl from "./retamabäl/ch'ab'äl.json" with { type: "json" };
+import _retamabälTzibanem from "./retamabäl/tzib'.json" with { type: "json" };
 
 export class Nuchabäl {
-  retamabälChabälChumil: RubanikilKetamabälTaqChabäl;
-  retamabälTzibanemChumil: RubanikilKetamabälTaqTzibanem;
+  retamabälChabälRokasinel: RubanikilKetamabälTaqChabäl;
+  retamabälTzibanemRokasinel: RubanikilKetamabälTaqTzibanem;
 
-  événements: EventEmitter;
+  événements: TypedEmitter;
 
-  chumil?: Constellation;
-  kelChabäl?: KelChumilChabäl;
-  kelTzibanem?: KelChumilTzibanem;
-  tamestajKel?: types.schémaFonctionOublier;
+  constructor() {
+    this.retamabälChabälRokasinel = {};
+    this.retamabälTzibanemRokasinel = {};
 
-  constructor({ chumil }: { chumil?: Constellation }) {
-    this.chumil = chumil;
-    this.retamabälChabälChumil = {};
-    this.retamabälTzibanemChumil = {};
-
-    this.événements = new EventEmitter();
-
-    this._tachojmisajKel();
-  }
-
-  private async _tachojmisajKel(): Promise<void> {
-    if (this.chumil) {
-      const { kelChabäl, kelTzibanem } = tachojmisajKel({
-        chumil: this.chumil!,
-      });
-      this.kelChabäl = kelChabäl;
-      this.kelTzibanem = kelTzibanem;
-      const tamestajTaqChabäl =
-        await kelChabäl.அங்கீகரிக்கப்பட்ட_உறுப்படிகளை_கேள்ளு({
-          செ: (retamabälChabäl) => {
-            this.retamabälChabälChumil =
-              tajalPaRubanikilRetamabalChabäl(retamabälChabäl);
-            this.xujalRi();
-          },
-        });
-      const tamestajTaqTzibanem =
-        await kelTzibanem.அங்கீகரிக்கப்பட்ட_உறுப்படிகளை_கேள்ளு({
-          செ: (retamabälTzibanem) => {
-            this.retamabälTzibanemChumil =
-              tajalPaRubanikilRetamabalTzibanem(retamabälTzibanem);
-            this.xujalRi();
-          },
-        });
-      this.tamestajKel = async () => {
-        await Promise.all([tamestajTaqChabäl(), tamestajTaqTzibanem()]);
-      };
-    }
+    this.événements = new TypedEmitter();
   }
 
   xujalRi() {
@@ -90,11 +29,11 @@ export class Nuchabäl {
   }
 
   get retamabälChabäl(): RubanikilKetamabälTaqChabäl {
-    return merge(_retamabälChabäl, this.retamabälChabälChumil);
+    return merge(_retamabälChabäl, this.retamabälChabälRokasinel);
   }
 
   get retamabälTzibanem(): RubanikilKetamabälTaqTzibanem {
-    return merge(_retamabälTzibanem, this.retamabälTzibanemChumil);
+    return merge(_retamabälTzibanem, this.retamabälTzibanemRokasinel);
   }
 
   get konojelChabäl(): string[] {
@@ -207,7 +146,7 @@ export class Nuchabäl {
   tatzeqelbejRetamabälChabäl({
     sm,
   }: {
-    sm: types.schémaFonctionSuivi<RubanikilKetamabälTaqChabäl>;
+    sm: Suivi<RubanikilKetamabälTaqChabäl>;
   }): () => void {
     return this.tatzeqelbej(() => sm(this.retamabälChabäl));
   }
@@ -215,7 +154,7 @@ export class Nuchabäl {
   tatzeqelbejRetamabälTzibanem({
     sm,
   }: {
-    sm: types.schémaFonctionSuivi<RubanikilKetamabälTaqTzibanem>;
+    sm: Suivi<RubanikilKetamabälTaqTzibanem>;
   }): () => void {
     return this.tatzeqelbej(() => sm(this.retamabälTzibanem));
   }
@@ -223,14 +162,14 @@ export class Nuchabäl {
   tatzeqelbejKonojelChabäl({
     sm,
   }: {
-    sm: types.schémaFonctionSuivi<string[]>;
+    sm: Suivi<string[]>;
   }): () => void {
     return this.tatzeqelbej(() => sm(this.konojelChabäl));
   }
   tatzeqelbejKonojelTzibanem({
     sm,
   }: {
-    sm: types.schémaFonctionSuivi<string[]>;
+    sm: Suivi<string[]>;
   }): () => void {
     return this.tatzeqelbej(() => sm(this.konojelTzibanem));
   }
@@ -241,7 +180,7 @@ export class Nuchabäl {
   }: {
     chabäl: string;
     runukulem?: string;
-    sm: types.schémaFonctionSuivi<string | undefined>;
+    sm: Suivi<string | undefined>;
   }): () => void {
     return this.tatzeqelbej(() => sm(this.runukChabäl({ chabäl, runukulem })));
   }
@@ -252,7 +191,7 @@ export class Nuchabäl {
   }: {
     runuk: string;
     runukulem?: string;
-    sm: types.schémaFonctionSuivi<string | undefined>;
+    sm: Suivi<string | undefined>;
   }): () => void {
     return this.tatzeqelbej(() => sm(this.rubiChabäl({ runuk, runukulem })));
   }
@@ -261,7 +200,7 @@ export class Nuchabäl {
     runuk,
   }: {
     runuk: string;
-    sm: types.schémaFonctionSuivi<string | undefined>;
+    sm: Suivi<string | undefined>;
   }): () => void {
     return this.tatzeqelbej(() => sm(this.rutzibanemChabäl({ runuk })));
   }
@@ -270,7 +209,7 @@ export class Nuchabäl {
     runuk,
   }: {
     runuk: string;
-    sm: types.schémaFonctionSuivi<string | undefined>;
+    sm: Suivi<string | undefined>;
   }): () => void {
     return this.tatzeqelbej(() => sm(this.rajilanïkChabäl({ runuk })));
   }
@@ -279,7 +218,7 @@ export class Nuchabäl {
     runuk,
   }: {
     runuk: string;
-    sm: types.schémaFonctionSuivi<string | undefined>;
+    sm: Suivi<string | undefined>;
   }): () => void {
     return this.tatzeqelbej(() => sm(this.rubiTzibanem({ runuk })));
   }
@@ -288,7 +227,7 @@ export class Nuchabäl {
     tzibanem,
   }: {
     tzibanem: string;
-    sm: types.schémaFonctionSuivi<string | undefined>;
+    sm: Suivi<string | undefined>;
   }): () => void {
     return this.tatzeqelbej(() => sm(this.runukTzibanem({ tzibanem })));
   }
@@ -297,7 +236,7 @@ export class Nuchabäl {
     runuk,
   }: {
     runuk: string;
-    sm: types.schémaFonctionSuivi<string | undefined>;
+    sm: Suivi<string | undefined>;
   }): () => void {
     return this.tatzeqelbej(() => sm(this.rucholanemTzibanem({ runuk })));
   }
@@ -306,28 +245,9 @@ export class Nuchabäl {
     runuk,
   }: {
     runuk: string;
-    sm: types.schémaFonctionSuivi<string | undefined>;
+    sm: Suivi<string | undefined>;
   }): () => void {
     return this.tatzeqelbej(() => sm(this.rajilanïkTzibanem({ runuk })));
-  }
-
-  async tachilabejTzibanem(tzib: RucholajEtamabälTzibanem) {
-    return await this.kelTzibanem?.பரிந்துரையு({ பரிந்துரை: tzib });
-  }
-
-  async takulTzibanem(chilaben: பிணையம்_பரிந்துரை<RucholajEtamabälTzibanem>) {
-    return await this.kelTzibanem?.அங்கீகரி({ பரிந்துரை: chilaben });
-  }
-
-  async tachilabejChabäl(tzib: RucholajEtamabälChabäl) {
-    return await this.kelChabäl?.பரிந்துரையு({ பரிந்துரை: tzib });
-  }
-  async takulChabäl(chilaben: பிணையம்_பரிந்துரை<RucholajEtamabälChabäl>) {
-    return await this.kelChabäl?.அங்கீகரி({ பரிந்துரை: chilaben });
-  }
-
-  async tatzapij(): Promise<void> {
-    if (this.tamestajKel) await this.tamestajKel();
   }
 }
 
@@ -336,49 +256,4 @@ const rkxnkNklm: { [rnk: string]: string } = {
   iso1: "i1",
   iso2: "i2",
   iso3: "i3",
-};
-
-const tajalPaRubanikilRetamabalChabäl = (
-  relesaxïkRuxeelTzijChabäl: Parameters<
-    Parameters<KelChumilChabäl["அங்கீகரிக்கப்பட்ட_உறுப்படிகளை_கேள்ளு"]>[0]["செ"]
-  >[0],
-): RubanikilKetamabälTaqChabäl => {
-  const retamabäl: RubanikilKetamabälTaqChabäl = {};
-
-  for (const r of relesaxïkRuxeelTzijChabäl) {
-    retamabäl[r.données[runukRucheelRunukChabäl]] = {
-      aj: r.données[runukRucheelRajilanïkChabäl],
-      "rb'": r.données[runukRucheelRubiChabäl],
-      tz: r.données[runukRucheelRutzibanemChabäl],
-      rn: {
-        gl: r.données[runukRucheelRunukGlChabäl],
-        i1: r.données[runukRucheelRunukI1Chabäl],
-        i2: r.données[runukRucheelRunukI2Chabäl],
-        i3: r.données[runukRucheelRunukI3Chabäl],
-      },
-    };
-  }
-
-  return retamabäl;
-};
-
-const tajalPaRubanikilRetamabalTzibanem = (
-  relesaxïkRuxeelTzijTzibanem: Parameters<
-    Parameters<
-      KelChumilTzibanem["அங்கீகரிக்கப்பட்ட_உறுப்படிகளை_கேள்ளு"]
-    >[0]["செ"]
-  >[0],
-): RubanikilKetamabälTaqTzibanem => {
-  const retamabäl: RubanikilKetamabälTaqTzibanem = {};
-
-  for (const r of relesaxïkRuxeelTzijTzibanem) {
-    retamabäl[r.données[runukRucheelRunukTzib]] = {
-      aj: r.données[runukRucheelRajilanïkTzib],
-      "rb'": r.données[runukRucheelRubiTzib],
-      ch: r.données[runukRucheelRucholanemTzib],
-      tz: r.données[runukRucheelRutzibTzib],
-    };
-  }
-
-  return retamabäl;
 };

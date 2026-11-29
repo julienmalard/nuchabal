@@ -1,4 +1,7 @@
 {
   "extends": "./tsconfig.json",
-  "exclude": ["**/*.tjt.ts"]
+  "compilerOptions": {
+    "rootDir": "./ruxeel"
+  },
+  "exclude": ["tojtobenïk"]
 }

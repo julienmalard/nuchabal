@@ -1,7 +1,6 @@
-export { version as relesaxïk } from "@/relesaxïk.js";
-export { Nuchabäl } from "@/nuchabäl.js";
-export * from "@/kel.js";
-export * from "@/jantape.js";
+export { version as relesaxïk } from "./relesaxïk.ts";
+export { Nuchabäl } from "./nuchabäl.ts";
+
 /**
  * franc MIT https://github.com/wooorm/franc/blob/main/license
   Cyrillic:

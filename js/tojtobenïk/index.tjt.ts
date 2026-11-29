@@ -1,151 +1,151 @@
-import { RubanikilEtamabälChabäl } from "@/rubanikil.js";
-import { relesaxïk } from "@/index.js";
-import { Nuchabäl } from "@/index.js";
+import type { RubanikilEtamabälChabäl } from "../ruxeel/rubanikil.ts";
+import { relesaxïk, Nuchabäl } from "../ruxeel/index.ts"
+import { expect } from "aegir/chai";
 
 describe("Retalil etamab'äl ch'ab'äl", (): void => {
   let nuchabäl: Nuchabäl;
-  beforeAll(() => {
-    nuchabäl = new Nuchabäl({});
+  before(() => {
+    nuchabäl = new Nuchabäl();
   });
 
-  test("Relesaxïk", () => {
-    expect(typeof relesaxïk).toEqual("string");
+  it("Relesaxïk", () => {
+    expect(typeof relesaxïk).to.equal("string");
   });
 
-  test("Man npet ta jun runuk' ka'i' b'i'aj", (): void => {
+  it("Man npet ta jun runuk' ka'i' b'i'aj", (): void => {
     const konojelKinuk: Set<string> = new Set(
       Object.keys(nuchabäl.retamabälChabäl),
     );
-    expect([...konojelKinuk].length).toEqual(nuchabäl.konojelChabäl.length);
+    expect([...konojelKinuk].length).to.equal(nuchabäl.konojelChabäl.length);
   });
-  test("Man npet ta jun rub'i' chab'äl ka'i' b'i'aj", (): void => {
+  it("Man npet ta jun rub'i' chab'äl ka'i' b'i'aj", (): void => {
     const konojelKibi = nuchabäl.konojelChabäl.map((x) =>
       nuchabäl.rubiChabäl({ runuk: x }),
     );
-    expect([...new Set(konojelKibi)].length).toEqual(konojelKibi.length);
+    expect([...new Set(konojelKibi)].length).to.equal(konojelKibi.length);
   });
-  test("Konojel k'o kinuk'", (): void => {
+  it("Konojel k'o kinuk'", (): void => {
     const choltzijKinuk = nuchabäl.konojelChabäl
       .map(
         (x) => nuchabäl.retamabälChabäl[x as keyof RubanikilEtamabälChabäl].rn,
       )
       .filter((x) => x);
-    expect(choltzijKinuk.length).toEqual(nuchabäl.konojelChabäl.length);
+    expect(choltzijKinuk.length).to.equal(nuchabäl.konojelChabäl.length);
   });
 });
 
 describe("Rukanoxïk runuk' ch'ab'äl", (): void => {
   let nuchabäl: Nuchabäl;
-  beforeAll(() => {
-    nuchabäl = new Nuchabäl({});
+  before(() => {
+    nuchabäl = new Nuchabäl();
   });
 
-  test("runuk' rixin runuk'ulem nuch'ab'äl", (): void => {
+  it("runuk' rixin runuk'ulem nuch'ab'äl", (): void => {
     const rnk = nuchabäl.runukChabäl({ chabäl: "Kaqchikel" });
-    expect(rnk).toEqual("kaq");
+    expect(rnk).to.equal("kaq");
   });
-  test("runuk' rixin Glottologue", (): void => {
+  it("runuk' rixin Glottologue", (): void => {
     const rnk = nuchabäl.runukChabäl({
       chabäl: "Kaqchikel",
       runukulem: "glottologue",
     });
-    expect(rnk).toEqual("kaqc1270");
+    expect(rnk).to.equal("kaqc1270");
   });
-  test("runuk' rixin ISO toq xaxe k'o ISO3", (): void => {
+  it("runuk' rixin ISO toq xaxe k'o ISO3", (): void => {
     const rnk = nuchabäl.runukChabäl({ chabäl: "Kaqchikel", runukulem: "ISO" });
-    expect(rnk).toEqual("cak");
+    expect(rnk).to.equal("cak");
   });
-  test("runuk' rixin ISO toq e k'iy runuk' ISO", (): void => {
+  it("runuk' rixin ISO toq e k'iy runuk' ISO", (): void => {
     const rnk = nuchabäl.runukChabäl({ chabäl: "français", runukulem: "ISO" });
-    expect(rnk).toEqual("fr");
+    expect(rnk).to.equal("fr");
   });
-  test("runuk' rixin ISO3", (): void => {
+  it("runuk' rixin ISO3", (): void => {
     const rnk = nuchabäl.runukChabäl({ chabäl: "français", runukulem: "ISO3" });
-    expect(rnk).toEqual("fra");
+    expect(rnk).to.equal("fra");
   });
-  test("runuk' rixin ISO1 toq majun ta", (): void => {
+  it("runuk' rixin ISO1 toq majun ta", (): void => {
     const rnk = nuchabäl.runukChabäl({
       chabäl: "Kaqchikel",
       runukulem: "ISO1",
     });
-    expect(rnk).toEqual(undefined);
+    expect(rnk).to.equal(undefined);
   });
 });
 
 describe("Rukanoxïk rub'i' ch'ab'äl", (): void => {
   let nuchabäl: Nuchabäl;
-  beforeAll(() => {
-    nuchabäl = new Nuchabäl({});
+  before(() => {
+    nuchabäl = new Nuchabäl();
   });
 
-  test("nuch'ab'äl", (): void => {
+  it("nuch'ab'äl", (): void => {
     const rbi = nuchabäl.rubiChabäl({ runuk: "kaq" });
-    expect(rbi).toEqual("Kaqchikel");
+    expect(rbi).to.equal("Kaqchikel");
   });
-  test("Glottologue", (): void => {
+  it("Glottologue", (): void => {
     const rbi = nuchabäl.rubiChabäl({
       runuk: "kaqc1270",
       runukulem: "glottologue",
     });
-    expect(rbi).toEqual("Kaqchikel");
+    expect(rbi).to.equal("Kaqchikel");
   });
-  test("ISO", (): void => {
+  it("ISO", (): void => {
     const rbi = nuchabäl.rubiChabäl({ runuk: "cak", runukulem: "ISO" });
-    expect(rbi).toEqual("Kaqchikel");
+    expect(rbi).to.equal("Kaqchikel");
   });
-  test("ISO1", (): void => {
+  it("ISO1", (): void => {
     const rbi = nuchabäl.rubiChabäl({ runuk: "fr", runukulem: "ISO1" });
-    expect(rbi).toEqual("français");
+    expect(rbi).to.equal("français");
   });
-  test("ISO1 toq e k'iy", (): void => {
+  it("ISO1 toq e k'iy", (): void => {
     const rbi = nuchabäl.rubiChabäl({ runuk: "fr", runukulem: "ISO" });
-    expect(rbi).toEqual("français");
+    expect(rbi).to.equal("français");
   });
-  test("ISO3 toq e k'iy", (): void => {
+  it("ISO3 toq e k'iy", (): void => {
     const rbi = nuchabäl.rubiChabäl({ runuk: "fra", runukulem: "ISO" });
-    expect(rbi).toEqual("français");
+    expect(rbi).to.equal("français");
   });
 });
 
 describe("Rukanoxïk rutz'ib'anem ch'ab'äl", (): void => {
   let nuchabäl: Nuchabäl;
-  beforeAll(() => {
-    nuchabäl = new Nuchabäl({});
+  before(() => {
+    nuchabäl = new Nuchabäl();
   });
 
-  test("Kaqchikel", (): void => {
+  it("Kaqchikel", (): void => {
     const rtzb = nuchabäl.rutzibanemChabäl({ runuk: "kaq" });
-    expect(rtzb).toEqual("ltn");
+    expect(rtzb).to.equal("ltn");
   });
-  test("தமிழ்", (): void => {
+  it("தமிழ்", (): void => {
     const rtzb = nuchabäl.rutzibanemChabäl({ runuk: "த" });
-    expect(rtzb).toEqual("த");
+    expect(rtzb).to.equal("த");
   });
 });
 
 describe("Rukanoxïk rajilanïk ch'ab'äl", (): void => {
   let nuchabäl: Nuchabäl;
-  beforeAll(() => {
-    nuchabäl = new Nuchabäl({});
+  before(() => {
+    nuchabäl = new Nuchabäl();
   });
 
-  test("Kaqchikel", (): void => {
+  it("Kaqchikel", (): void => {
     const rjln = nuchabäl.rajilanïkChabäl({ runuk: "kaq" });
-    expect(rjln).toEqual("Mayab'");
+    expect(rjln).to.equal("Mayab'");
   });
-  test("தமிழ்", (): void => {
+  it("தமிழ்", (): void => {
     const rjln = nuchabäl.rajilanïkChabäl({ runuk: "த" });
-    expect(rjln).toEqual("தமிழ்");
+    expect(rjln).to.equal("தமிழ்");
   });
 });
 
 describe("Kitz'b'anem ch'ab'äl", (): void => {
   let nuchabäl: Nuchabäl;
-  beforeAll(() => {
-    nuchabäl = new Nuchabäl({});
+  before(() => {
+    nuchabäl = new Nuchabäl();
   });
 
-  test("K'o konjelal tz'ib'anem", (): void => {
+  it("K'o konjelal tz'ib'anem", (): void => {
     const kinuk_tzib = [...Object.keys(nuchabäl.retamabälTzibanem)];
     const kitzib_chabal = [
       ...new Set(
@@ -158,9 +158,9 @@ describe("Kitz'b'anem ch'ab'äl", (): void => {
       kitzib_chabal
         .map((x) => (x ? kinuk_tzib.includes(x) : false))
         .every((x) => x),
-    ).toEqual(true);
+    ).to.equal(true);
   });
-  test("Kitzib' kichin tz'ib'anem", function () {
+  it("Kitzib' kichin tz'ib'anem", function () {
     const kinuk_tzib = [...Object.keys(nuchabäl.retamabälTzibanem)];
     for (const runuk of kinuk_tzib) {
       const x = nuchabäl.rutzibTzibanem({ runuk });
@@ -168,19 +168,19 @@ describe("Kitz'b'anem ch'ab'äl", (): void => {
       const rutzib = new RegExp(x, "g");
       const rubi = nuchabäl.rubiTzibanem({ runuk });
 
-      expect(rubi?.match(rutzib)?.join("")).toEqual(rubi);
+      expect(rubi?.match(rutzib)?.join("")).to.equal(rubi);
     }
   });
-  test("Rub'i' tz'ib'anem", (): void => {
+  it("Rub'i' tz'ib'anem", (): void => {
     const rubi = nuchabäl.rubiTzibanem({ runuk: "த" });
-    expect(rubi).toEqual("தமிழ்");
+    expect(rubi).to.equal("தமிழ்");
   });
-  test("Rucholanem tz'ib'anem", (): void => {
+  it("Rucholanem tz'ib'anem", (): void => {
     const rubi = nuchabäl.rucholanemTzibanem({ runuk: "த" });
-    expect(rubi).toEqual("→↓");
+    expect(rubi).to.equal("→↓");
   });
-  test("Rajilanik tz'ib'anem", (): void => {
+  it("Rajilanik tz'ib'anem", (): void => {
     const rubi = nuchabäl.rajilanïkTzibanem({ runuk: "த" });
-    expect(rubi).toEqual("தமிழ்");
+    expect(rubi).to.equal("தமிழ்");
   });
 });
