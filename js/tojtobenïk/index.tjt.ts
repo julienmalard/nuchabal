@@ -1,5 +1,5 @@
 import type { RubanikilEtamabälChabäl } from "../ruxeel/rubanikil.ts";
-import { relesaxïk, Nuchabäl } from "../ruxeel/index.ts"
+import { relesaxïk, Nuchabäl } from "../ruxeel/index.ts";
 import { expect } from "aegir/chai";
 
 describe("Retalil etamab'äl ch'ab'äl", (): void => {

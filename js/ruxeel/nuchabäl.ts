@@ -7,7 +7,7 @@ import type {
   RubanikilKetamabälTaqTzibanem,
 } from "./rubanikil.ts";
 
-import type { Suivi } from "@constl/interface"
+import type { Suivi } from "@constl/interface";
 import _retamabälChabäl from "./retamabäl/ch'ab'äl.json" with { type: "json" };
 import _retamabälTzibanem from "./retamabäl/tzib'.json" with { type: "json" };
 
@@ -159,18 +159,10 @@ export class Nuchabäl {
     return this.tatzeqelbej(() => sm(this.retamabälTzibanem));
   }
 
-  tatzeqelbejKonojelChabäl({
-    sm,
-  }: {
-    sm: Suivi<string[]>;
-  }): () => void {
+  tatzeqelbejKonojelChabäl({ sm }: { sm: Suivi<string[]> }): () => void {
     return this.tatzeqelbej(() => sm(this.konojelChabäl));
   }
-  tatzeqelbejKonojelTzibanem({
-    sm,
-  }: {
-    sm: Suivi<string[]>;
-  }): () => void {
+  tatzeqelbejKonojelTzibanem({ sm }: { sm: Suivi<string[]> }): () => void {
     return this.tatzeqelbej(() => sm(this.konojelTzibanem));
   }
   tatzeqelbejRunukChabäl({
