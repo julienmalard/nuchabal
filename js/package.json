@@ -81,8 +81,8 @@
     "testEnvironment": "node"
   },
   "peerDependencies": {
-    "@constl/ipa": "^1.0.12",
-    "@lassi-js/kili": "^0.4.5"
+    "@constl/ipa": "^2.0.6",
+    "@lassi-js/kili": "^1.0.0"
   },
   "dependencies": {
     "@types/node": "^26.6.11",
