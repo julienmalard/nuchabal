@@ -1,6 +1,6 @@
-import type { RubanikilEtamabälChabäl } from "../ruxeel/rubanikil.ts";
-import { relesaxïk, Nuchabäl } from "../ruxeel/index.ts";
 import { expect } from "aegir/chai";
+import { relesaxïk, Nuchabäl } from "../ruxeel/index.ts";
+import type { RubanikilEtamabälChabäl } from "../ruxeel/rubanikil.ts";
 
 describe("Retalil etamab'äl ch'ab'äl", (): void => {
   let nuchabäl: Nuchabäl;
@@ -145,7 +145,7 @@ describe("Kitz'b'anem ch'ab'äl", (): void => {
     nuchabäl = new Nuchabäl();
   });
 
-  it("K'o konjelal tz'ib'anem", (): void => {
+  it("E k'o konojel taq tz'ib'anem", (): void => {
     const kinuk_tzib = [...Object.keys(nuchabäl.retamabälTzibanem)];
     const kitzib_chabal = [
       ...new Set(
@@ -182,5 +182,101 @@ describe("Kitz'b'anem ch'ab'äl", (): void => {
   it("Rajilanik tz'ib'anem", (): void => {
     const rubi = nuchabäl.rajilanïkTzibanem({ runuk: "த" });
     expect(rubi).to.equal("தமிழ்");
+  });
+});
+
+describe("Rujunumaxïk retamab'äl", function () {
+  let nuchabäl: Nuchabäl;
+
+  before(() => {
+    nuchabäl = new Nuchabäl();
+  });
+
+  it("rujunumaxïk retamab'äl ch'ab'äl", async () => {
+    let rajilanïk;
+
+    nuchabäl.tatzeqelbejRajilanïkChabäl({
+      runuk: "jun runuk ch'ab'äl",
+      sm: (r) => {
+        rajilanïk = r;
+      },
+    });
+
+    nuchabäl.tajunumajRetamabälChabäl({
+      chabäl: "jun runuk ch'ab'äl",
+      retamabäl: {
+        "rb'": "rub'i",
+        rn: {},
+        aj: "jun rajilanïk",
+      },
+    });
+
+    expect(rajilanïk).to.equal("jun rajilanïk");
+  });
+
+  it("rujunumaxïk retamab'äl taq ch'ab'äl", async () => {
+    let rajilanïk;
+
+    nuchabäl.tatzeqelbejRajilanïkChabäl({
+      runuk: "jun runuk ch'ab'äl",
+      sm: (r) => {
+        rajilanïk = r;
+      },
+    });
+
+    nuchabäl.tajunumajKetamabälTaqChabäl({
+      "jun runuk ch'ab'äl": {
+        "rb'": "rub'i",
+        rn: {},
+        aj: "jun chïk rajilanïk",
+      },
+    });
+
+    expect(rajilanïk).to.equal("jun chïk rajilanïk");
+  });
+
+  it("rujunumaxïk retamab'äl tz'ib'anem", () => {
+    let rajilanïk;
+
+    nuchabäl.tatzeqelbejRajilanïkTzibanem({
+      runuk: "jun runuk tz'ib'anem",
+      sm: (r) => {
+        rajilanïk = r;
+      },
+    });
+
+    nuchabäl.tajunumajRetamabälTzibanem({
+      tzibanem: "jun runuk tz'ib'anem",
+      retamabäl: {
+        "rb'": "rub'i",
+        aj: "jun rajilanïk",
+        tz: "[A-Za-z]",
+        ch: "→↓",
+      },
+    });
+
+    expect(rajilanïk).to.equal("jun rajilanïk");
+  });
+
+  it("rujunumaxïk retamab'äl taq tz'ib'anem", () => {
+    let rajilanïk;
+
+    nuchabäl.tatzeqelbejRajilanïkTzibanem({
+      runuk: "jun runuk tz'ib'anem",
+      sm: (r) => {
+        rajilanïk = r;
+      },
+    });
+
+    nuchabäl.tajunumajKetamabälTaqTzibanem({
+      "jun runuk tz'ib'anem": {
+        "rb'": "rub'i",
+        aj: "jun chïk rajilanïk",
+        tz: "[A-Za-z]",
+        ch: "→↓",
+      },
+    });
+
+    expect(rajilanïk).to.equal("jun chïk rajilanïk");
   });
 });

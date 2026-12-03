@@ -1,15 +1,16 @@
 import { TypedEmitter } from "tiny-typed-emitter";
 import merge from "deepmerge";
 
+import _retamabälChabäl from "./retamabäl/ch'ab'äl.json" with { type: "json" };
+import _retamabälTzibanem from "./retamabäl/tzib'.json" with { type: "json" };
 import type {
   RubanikilEtamabälChabäl,
+  RubanikilEtamabälTzibanem,
   RubanikilKetamabälTaqChabäl,
   RubanikilKetamabälTaqTzibanem,
 } from "./rubanikil.ts";
 
 import type { Suivi } from "@constl/interface";
-import _retamabälChabäl from "./retamabäl/ch'ab'äl.json" with { type: "json" };
-import _retamabälTzibanem from "./retamabäl/tzib'.json" with { type: "json" };
 
 export class Nuchabäl {
   retamabälChabälRokasinel: RubanikilKetamabälTaqChabäl;
@@ -24,16 +25,48 @@ export class Nuchabäl {
     this.événements = new TypedEmitter();
   }
 
-  xujalRi() {
-    this.événements.emit("xujalRi'");
-  }
-
   get retamabälChabäl(): RubanikilKetamabälTaqChabäl {
     return merge(_retamabälChabäl, this.retamabälChabälRokasinel);
   }
 
   get retamabälTzibanem(): RubanikilKetamabälTaqTzibanem {
     return merge(_retamabälTzibanem, this.retamabälTzibanemRokasinel);
+  }
+
+  xujalRi() {
+    this.événements.emit("xujalRi'");
+  }
+
+  tajunumajKetamabälTaqChabäl(retamabäl: RubanikilKetamabälTaqChabäl) {
+    this.retamabälChabälRokasinel = retamabäl;
+    this.xujalRi();
+  }
+
+  tajunumajKetamabälTaqTzibanem(retamabäl: RubanikilKetamabälTaqTzibanem) {
+    this.retamabälTzibanemRokasinel = retamabäl;
+    this.xujalRi();
+  }
+
+  tajunumajRetamabälChabäl({
+    chabäl,
+    retamabäl,
+  }: {
+    chabäl: string;
+    retamabäl: RubanikilEtamabälChabäl;
+  }) {
+    this.retamabälChabälRokasinel[chabäl] = retamabäl;
+    this.xujalRi();
+  }
+
+  tajunumajRetamabälTzibanem({
+    tzibanem,
+    retamabäl,
+  }: {
+    tzibanem: string;
+    retamabäl: RubanikilEtamabälTzibanem;
+  }) {
+    this.retamabälTzibanemRokasinel[tzibanem] = retamabäl;
+    this.xujalRi();
   }
 
   get konojelChabäl(): string[] {
@@ -135,7 +168,7 @@ export class Nuchabäl {
     return rtmbl?.aj;
   }
 
-  tatzeqelbej(sm: () => void): () => void {
+  tatzeqelbej(sm: () => void | Promise<void>): () => void {
     this.événements.on("xujalRi'", sm);
     sm();
     return () => {
